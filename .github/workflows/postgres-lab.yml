@@ -24,7 +24,6 @@ jobs:
     env:
       IROOM_POSTGRES_LAB: '1'
       PGHOST: 127.0.0.1
-      PGPORT: ${{ job.services.postgres.ports[5432] }}
       PGDATABASE: iroom_lab
       PGUSER: postgres
       PGPASSWORD: ephemeral-ci-lab-only
@@ -37,3 +36,5 @@ jobs:
           python-version: '3.13'
       - run: psql --version
       - run: python -m unittest discover -s tests/postgres_lab -v
+        env:
+          PGPORT: ${{ job.services.postgres.ports[5432] }}
