@@ -9,3 +9,5 @@ Assets: guest identity/preferences, reservation integrity, availability, consent
 | D | flood booking endpoint, lock contention | limits, timeouts, bounded queues, recovery | high; load/fault tests #6 |
 | E | staff privilege escalation or poisoned CI | default deny RBAC, least privilege, pinned actions, review | critical; authorization and supply-chain review #2/#7 |
 Prototype local synthetic only. No real card storage. Minimize sensitive dietary data; require lawful basis/retention/export/erasure review for applicable jurisdictions. Provider failures must not silently charge or double book. Security reporting via SECURITY.md. Threat model reviewed each new trust boundary.
+## P0 experiment #9
+EXP-0001 tests a restricted login and transaction-local tenant context. The login can deliberately change its custom setting; this is not protection against arbitrary SQL or compromised app credentials. Composite FK checks may disclose information through errors. Keep database inaccessible to untrusted clients; authenticated backend and parameterized operations, scoped context, sanitized errors and pool reset tests remain mandatory. No reduction in production risk claimed.

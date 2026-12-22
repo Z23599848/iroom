@@ -20,7 +20,16 @@
       ],
       "review": "pending",
       "release": null,
-      "verification_state": "partial-prototype"
+      "verification_state": "partial-prototype",
+      "experiments": [
+        {
+          "issue": 9,
+          "design": "docs/experiments/postgres-isolation.md",
+          "implementation": "experiments/postgres/schema.sql",
+          "test_suite": "tests/postgres_lab/test_isolation.py",
+          "verification": "candidate experiment; see PR and exact CI; not acceptance"
+        }
+      ]
     },
     {
       "requirement": "FUNC-R02",
@@ -252,7 +261,16 @@
       ],
       "review": "pending",
       "release": null,
-      "verification_state": "partial-prototype"
+      "verification_state": "partial-prototype",
+      "experiments": [
+        {
+          "issue": 9,
+          "design": "docs/experiments/postgres-isolation.md",
+          "implementation": "experiments/postgres/schema.sql",
+          "test_suite": "tests/postgres_lab/test_isolation.py",
+          "verification": "candidate experiment; see PR and exact CI; not acceptance"
+        }
+      ]
     },
     {
       "requirement": "FUNC-G02",
@@ -329,7 +347,16 @@
       "evidence": [],
       "review": "pending",
       "release": null,
-      "verification_state": "pending"
+      "verification_state": "pending",
+      "experiments": [
+        {
+          "issue": 9,
+          "design": "docs/experiments/postgres-isolation.md",
+          "implementation": "experiments/postgres/schema.sql",
+          "test_suite": "tests/postgres_lab/test_isolation.py",
+          "verification": "candidate experiment; see PR and exact CI; not acceptance"
+        }
+      ]
     },
     {
       "requirement": "SEC-002",
@@ -358,7 +385,16 @@
       ],
       "review": "pending",
       "release": null,
-      "verification_state": "partial-prototype"
+      "verification_state": "partial-prototype",
+      "experiments": [
+        {
+          "issue": 9,
+          "design": "docs/experiments/postgres-isolation.md",
+          "implementation": "experiments/postgres/schema.sql",
+          "test_suite": "tests/postgres_lab/test_isolation.py",
+          "verification": "candidate experiment; see PR and exact CI; not acceptance"
+        }
+      ]
     },
     {
       "requirement": "PRIV-001",
