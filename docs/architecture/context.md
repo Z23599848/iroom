@@ -15,3 +15,5 @@ Failure modes: DB unavailable -> fail closed and return bounded error; retries -
 See docs/architecture.md for baseline, decisions/ADR-001.md and ADR-002.md for rationale, specifications/interfaces/domain.md for prototype contract. Deployment, interfaces and data flows will be elaborated before P1 exit.
 ## Staff authorization feasibility
 ADR-003 / EXP-0002 proposes a server-side policy with authoritative tenant membership and assigned venues; local reservation facade illustrates read/create/cancel checks. It is not a production adapter, session system or network interface.
+## Persistent membership feasibility
+EXP-0003 and ADR-004 evaluate restricted PostgreSQL procedures in a separate schema. Authentication adapter and RLS integration remain undecided production work; no public interface.

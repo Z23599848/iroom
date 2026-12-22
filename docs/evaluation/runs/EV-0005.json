@@ -1,0 +1,33 @@
+{
+  "id": "EV-0005",
+  "date": "2026-12-22",
+  "environment": "GitHub Actions ubuntu-latest; Python 3.11/3.12/3.13, PostgreSQL 17 regression",
+  "commit": "24496527b3000a0157b5f641f351017db9edaf31",
+  "requirements": [
+    "SEC-001",
+    "FUNC-G01",
+    "FUNC-G02",
+    "ARCH-001"
+  ],
+  "work": [
+    "#11",
+    "PR #12"
+  ],
+  "commands": [
+    "python -m compileall -q iroom tools tests",
+    "python -m tools.validate_governance",
+    "python -m unittest discover -s tests -v",
+    "python -m iroom.demo",
+    "python -m unittest discover -s tests/postgres_lab -v"
+  ],
+  "configuration": "Synthetic directory, SQLite prototype; separate PostgreSQL lab",
+  "expected": "Core matrix and PostgreSQL regression succeed",
+  "actual": "Core PR run 51173847633 and PostgreSQL PR run 51173847434 completed success; push runs also successful",
+  "verdict": "pass",
+  "artifacts": [
+    "https://github.com/Z23599848/iroom/actions/runs/51173847633",
+    "https://github.com/Z23599848/iroom/actions/runs/51173847434"
+  ],
+  "limitations": "Lab only; synthetic identity; no raw stdout/patch versions or independent review",
+  "reviewer": "pending"
+}
