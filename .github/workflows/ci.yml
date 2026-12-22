@@ -7,13 +7,18 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     strategy:
       matrix:
         python-version: ['3.11', '3.12', '3.13']
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
+      - run: python -m compileall -q iroom tools tests
+      - run: python -m tools.validate_governance
       - run: python -m unittest discover -s tests -v
       - run: python -m iroom.demo

@@ -1,0 +1,11 @@
+# STRIDE threat model — candidate
+Assets: guest identity/preferences, reservation integrity, availability, consent, staff roles, payment tokens, provider secrets, audit logs, code/build artifacts. Actors: external unauthenticated clients, malicious tenant/staff, compromised provider/CI contributor. Boundaries: browser/API, tenant scope, DB roles, provider callbacks, CI and release.
+| STRIDE | Scenario | Planned mitigation | Residual / verification |
+|---|---|---|---|
+| S | forged identity or webhook | established auth/session, signed callbacks, replay control | high; negative auth/webhook tests #2/#5 |
+| T | double booking or altered tenant ID | atomic constraints, RLS, server tenant context | prototype overlap tested only; DB contention tests #2/#3 |
+| R | staff denies change | append-only audit, actor/time/correlation ID | high; audit integrity tests #2 |
+| I | cross-tenant CRM leak or sensitive logs | scope every query, RLS, redaction, retention | critical; cross-tenant and privacy tests #2/#4 |
+| D | flood booking endpoint, lock contention | limits, timeouts, bounded queues, recovery | high; load/fault tests #6 |
+| E | staff privilege escalation or poisoned CI | default deny RBAC, least privilege, pinned actions, review | critical; authorization and supply-chain review #2/#7 |
+Prototype local synthetic only. No real card storage. Minimize sensitive dietary data; require lawful basis/retention/export/erasure review for applicable jurisdictions. Provider failures must not silently charge or double book. Security reporting via SECURITY.md. Threat model reviewed each new trust boundary.

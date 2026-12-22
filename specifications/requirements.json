@@ -1,0 +1,620 @@
+{
+  "schema_version": 1,
+  "baseline_status": "proposed; owner directive authorizes preparation, independent acceptance pending",
+  "requirements": [
+    {
+      "id": "FUNC-R01",
+      "parity_id": "R01",
+      "category": "functional",
+      "description": "Reservation ledger and cancellation",
+      "rationale": "Public capability inventory; independent implementation for hospitality operations",
+      "priority": "must",
+      "phase": "P2",
+      "dependencies": [
+        "FUNC-G01"
+      ],
+      "acceptance": "Create, list, cancel; exactly one of two overlapping concurrent bookings succeeds; adjacent intervals allowed",
+      "verification": "Risk-based acceptance and integration tests against synthetic data; approved sandbox where applicable",
+      "status": "partial",
+      "issue": 3
+    },
+    {
+      "id": "FUNC-R02",
+      "parity_id": "R02",
+      "category": "functional",
+      "description": "Availability and service shifts",
+      "rationale": "Public capability inventory; independent implementation for hospitality operations",
+      "priority": "must",
+      "phase": "P2",
+      "dependencies": [
+        "FUNC-G01"
+      ],
+      "acceptance": "Compute timezone-aware slots respecting turn times, capacity and quotas",
+      "verification": "Risk-based acceptance and integration tests against synthetic data; approved sandbox where applicable",
+      "status": "planned",
+      "issue": 3
+    },
+    {
+      "id": "FUNC-R03",
+      "parity_id": "R03",
+      "category": "functional",
+      "description": "Rescheduling and booking lifecycle",
+      "rationale": "Public capability inventory; independent implementation for hospitality operations",
+      "priority": "should",
+      "phase": "P2",
+      "dependencies": [
+        "FUNC-G01"
+      ],
+      "acceptance": "Atomic reschedule preserves old booking on conflict; explicit confirmation/no-show transitions",
+      "verification": "Risk-based acceptance and integration tests against synthetic data; approved sandbox where applicable",
+      "status": "planned",
+      "issue": 3
+    },
+    {
+      "id": "FUNC-R04",
+      "parity_id": "R04",
+      "category": "functional",
+      "description": "Booking widget and self-service",
+      "rationale": "Public capability inventory; independent implementation for hospitality operations",
+      "priority": "should",
+      "phase": "P3",
+      "dependencies": [
+        "FUNC-G01"
+      ],
+      "acceptance": "Guest completes booking and scoped change/cancel; expired token denied",
+      "verification": "Risk-based acceptance and integration tests against synthetic data; approved sandbox where applicable",
+      "status": "planned",
+      "issue": 3
+    },
+    {
+      "id": "FUNC-R05",
+      "parity_id": "R05",
+      "category": "functional",
+      "description": "Waitlist and walk-ins",
+      "rationale": "Public capability inventory; independent implementation for hospitality operations",
+      "priority": "should",
+      "phase": "P2",
+      "dependencies": [
+        "FUNC-G01"
+      ],
+      "acceptance": "Offer expires; only one acceptance can consume a slot; fair queue",
+      "verification": "Risk-based acceptance and integration tests against synthetic data; approved sandbox where applicable",
+      "status": "planned",
+      "issue": 3
+    },
+    {
+      "id": "FUNC-F01",
+      "parity_id": "F01",
+      "category": "functional",
+      "description": "Floor plan and service dashboard",
+      "rationale": "Public capability inventory; independent implementation for hospitality operations",
+      "priority": "should",
+      "phase": "P3",
+      "dependencies": [
+        "FUNC-G01"
+      ],
+      "acceptance": "Persist table positions and display live states; keyboard equivalent for drag/resize",
+      "verification": "Risk-based acceptance and integration tests against synthetic data; approved sandbox where applicable",
+      "status": "planned",
+      "issue": 3
+    },
+    {
+      "id": "FUNC-F02",
+      "parity_id": "F02",
+      "category": "functional",
+      "description": "Seating and table combinations",
+      "rationale": "Public capability inventory; independent implementation for hospitality operations",
+      "priority": "should",
+      "phase": "P2",
+      "dependencies": [
+        "FUNC-G01"
+      ],
+      "acceptance": "Solver returns valid non-overlapping combinations; staff override validated",
+      "verification": "Risk-based acceptance and integration tests against synthetic data; approved sandbox where applicable",
+      "status": "planned",
+      "issue": 3
+    },
+    {
+      "id": "FUNC-F03",
+      "parity_id": "F03",
+      "category": "functional",
+      "description": "Shift pacing and forecasts",
+      "rationale": "Public capability inventory; independent implementation for hospitality operations",
+      "priority": "should",
+      "phase": "P4",
+      "dependencies": [
+        "FUNC-G01"
+      ],
+      "acceptance": "Display reproducible cover forecast with uncertainty and real-time state",
+      "verification": "Risk-based acceptance and integration tests against synthetic data; approved sandbox where applicable",
+      "status": "planned",
+      "issue": 3
+    },
+    {
+      "id": "FUNC-C01",
+      "parity_id": "C01",
+      "category": "functional",
+      "description": "Guest profiles and venue history",
+      "rationale": "Public capability inventory; independent implementation for hospitality operations",
+      "priority": "should",
+      "phase": "P2",
+      "dependencies": [
+        "FUNC-G01"
+      ],
+      "acceptance": "Guest profile visible only inside tenant; visit history available across authorized venues",
+      "verification": "Risk-based acceptance and integration tests against synthetic data; approved sandbox where applicable",
+      "status": "partial",
+      "issue": 4
+    },
+    {
+      "id": "FUNC-C02",
+      "parity_id": "C02",
+      "category": "functional",
+      "description": "Guest preferences and tags",
+      "rationale": "Public capability inventory; independent implementation for hospitality operations",
+      "priority": "should",
+      "phase": "P2",
+      "dependencies": [
+        "FUNC-G01"
+      ],
+      "acceptance": "Authorized staff edit tags/preferences; unauthorized staff denied; sensitive data minimized",
+      "verification": "Risk-based acceptance and integration tests against synthetic data; approved sandbox where applicable",
+      "status": "planned",
+      "issue": 4
+    },
+    {
+      "id": "FUNC-C03",
+      "parity_id": "C03",
+      "category": "functional",
+      "description": "CRM deduplication and import/export",
+      "rationale": "Public capability inventory; independent implementation for hospitality operations",
+      "priority": "should",
+      "phase": "P2",
+      "dependencies": [
+        "FUNC-G01"
+      ],
+      "acceptance": "Reviewable merge; export scoped; import rollback tested",
+      "verification": "Risk-based acceptance and integration tests against synthetic data; approved sandbox where applicable",
+      "status": "planned",
+      "issue": 4
+    },
+    {
+      "id": "FUNC-M01",
+      "parity_id": "M01",
+      "category": "functional",
+      "description": "Campaigns and automation",
+      "rationale": "Public capability inventory; independent implementation for hospitality operations",
+      "priority": "should",
+      "phase": "P2",
+      "dependencies": [
+        "FUNC-G01"
+      ],
+      "acceptance": "Opt-outs excluded; duplicate job cannot send twice; dry run available",
+      "verification": "Risk-based acceptance and integration tests against synthetic data; approved sandbox where applicable",
+      "status": "planned",
+      "issue": 5
+    },
+    {
+      "id": "FUNC-M02",
+      "parity_id": "M02",
+      "category": "functional",
+      "description": "Loyalty and private links",
+      "rationale": "Public capability inventory; independent implementation for hospitality operations",
+      "priority": "should",
+      "phase": "P2",
+      "dependencies": [
+        "FUNC-G01"
+      ],
+      "acceptance": "Revoked private link rejected; attribution reconcilable",
+      "verification": "Risk-based acceptance and integration tests against synthetic data; approved sandbox where applicable",
+      "status": "planned",
+      "issue": 5
+    },
+    {
+      "id": "FUNC-P01",
+      "parity_id": "P01",
+      "category": "functional",
+      "description": "Deposits and payments",
+      "rationale": "Public capability inventory; independent implementation for hospitality operations",
+      "priority": "should",
+      "phase": "P2",
+      "dependencies": [
+        "FUNC-G01"
+      ],
+      "acceptance": "Hosted sandbox signed webhooks processed once; no PAN/CVV stored",
+      "verification": "Risk-based acceptance and integration tests against synthetic data; approved sandbox where applicable",
+      "status": "planned",
+      "issue": 5
+    },
+    {
+      "id": "FUNC-E01",
+      "parity_id": "E01",
+      "category": "functional",
+      "description": "Events and experiences",
+      "rationale": "Public capability inventory; independent implementation for hospitality operations",
+      "priority": "should",
+      "phase": "P2",
+      "dependencies": [
+        "FUNC-G01"
+      ],
+      "acceptance": "Capacity and minimum/deposit rules enforced over booking lifecycle",
+      "verification": "Risk-based acceptance and integration tests against synthetic data; approved sandbox where applicable",
+      "status": "planned",
+      "issue": 5
+    },
+    {
+      "id": "FUNC-A01",
+      "parity_id": "A01",
+      "category": "functional",
+      "description": "Reporting",
+      "rationale": "Public capability inventory; independent implementation for hospitality operations",
+      "priority": "should",
+      "phase": "P3",
+      "dependencies": [
+        "FUNC-G01"
+      ],
+      "acceptance": "Revenue and occupancy reconcile against synthetic source events; CSV export",
+      "verification": "Risk-based acceptance and integration tests against synthetic data; approved sandbox where applicable",
+      "status": "planned",
+      "issue": 5
+    },
+    {
+      "id": "FUNC-I01",
+      "parity_id": "I01",
+      "category": "functional",
+      "description": "API and webhooks",
+      "rationale": "Public capability inventory; independent implementation for hospitality operations",
+      "priority": "must",
+      "phase": "P1",
+      "dependencies": [
+        "SEC-001",
+        "FUNC-G01"
+      ],
+      "acceptance": "Versioned OpenAPI validated; scoped keys; signed webhook retries bounded",
+      "verification": "Risk-based acceptance and integration tests against synthetic data; approved sandbox where applicable",
+      "status": "planned",
+      "issue": 2
+    },
+    {
+      "id": "FUNC-I02",
+      "parity_id": "I02",
+      "category": "functional",
+      "description": "Provider integrations",
+      "rationale": "Public capability inventory; independent implementation for hospitality operations",
+      "priority": "should",
+      "phase": "P5",
+      "dependencies": [
+        "FUNC-G01"
+      ],
+      "acceptance": "Adapter contract tests plus approved sandbox verification for each enabled provider",
+      "verification": "Risk-based acceptance and integration tests against synthetic data; approved sandbox where applicable",
+      "status": "planned",
+      "issue": 6
+    },
+    {
+      "id": "FUNC-V01",
+      "parity_id": "V01",
+      "category": "functional",
+      "description": "Voice receptionist",
+      "rationale": "Public capability inventory; independent implementation for hospitality operations",
+      "priority": "should",
+      "phase": "P4",
+      "dependencies": [
+        "FUNC-G01"
+      ],
+      "acceptance": "Opt-in call can book synthetic slot and hand off; no unapproved charges",
+      "verification": "Risk-based acceptance and integration tests against synthetic data; approved sandbox where applicable",
+      "status": "planned",
+      "issue": 6
+    },
+    {
+      "id": "FUNC-V02",
+      "parity_id": "V02",
+      "category": "functional",
+      "description": "AI forecasting and seating",
+      "rationale": "Public capability inventory; independent implementation for hospitality operations",
+      "priority": "should",
+      "phase": "P4",
+      "dependencies": [
+        "FUNC-G01"
+      ],
+      "acceptance": "Evaluate against deterministic baseline; report error/constraints; manual fallback",
+      "verification": "Risk-based acceptance and integration tests against synthetic data; approved sandbox where applicable",
+      "status": "planned",
+      "issue": 6
+    },
+    {
+      "id": "FUNC-G01",
+      "parity_id": "G01",
+      "category": "functional",
+      "description": "Tenant and venue domain",
+      "rationale": "Public capability inventory; independent implementation for hospitality operations",
+      "priority": "must",
+      "phase": "P1",
+      "dependencies": [
+        "SEC-001"
+      ],
+      "acceptance": "Cross-tenant read/write denied with real DB and authenticated service",
+      "verification": "Risk-based acceptance and integration tests against synthetic data; approved sandbox where applicable",
+      "status": "partial",
+      "issue": 2
+    },
+    {
+      "id": "FUNC-G02",
+      "parity_id": "G02",
+      "category": "functional",
+      "description": "Staff RBAC, audit and privacy",
+      "rationale": "Public capability inventory; independent implementation for hospitality operations",
+      "priority": "must",
+      "phase": "P1",
+      "dependencies": [
+        "FUNC-G01"
+      ],
+      "acceptance": "Role matrix negative tests; audit actor; export/erasure and retention verified",
+      "verification": "Risk-based acceptance and integration tests against synthetic data; approved sandbox where applicable",
+      "status": "planned",
+      "issue": 2
+    },
+    {
+      "id": "FUNC-G03",
+      "parity_id": "G03",
+      "category": "functional",
+      "description": "Feedback and reputation",
+      "rationale": "Public capability inventory; independent implementation for hospitality operations",
+      "priority": "should",
+      "phase": "P3",
+      "dependencies": [
+        "FUNC-G01"
+      ],
+      "acceptance": "Feedback flow works; external reviews use approved API only",
+      "verification": "Risk-based acceptance and integration tests against synthetic data; approved sandbox where applicable",
+      "status": "planned",
+      "issue": 4
+    },
+    {
+      "id": "FUNC-G04",
+      "parity_id": "G04",
+      "category": "functional",
+      "description": "Tablet PWA and offline recovery",
+      "rationale": "Public capability inventory; independent implementation for hospitality operations",
+      "priority": "should",
+      "phase": "P3",
+      "dependencies": [
+        "FUNC-G01"
+      ],
+      "acceptance": "Reconnect reconciles conflicts without duplicate bookings; keyboard access",
+      "verification": "Risk-based acceptance and integration tests against synthetic data; approved sandbox where applicable",
+      "status": "planned",
+      "issue": 3
+    },
+    {
+      "id": "FND-001",
+      "category": "business",
+      "description": "Free self-hostable core",
+      "rationale": "Avoid mandatory paid software access",
+      "priority": "must",
+      "phase": "P5",
+      "dependencies": [],
+      "acceptance": "Self-host documented release without mandatory vendor login or paid core feature; license approval recorded",
+      "verification": "Documented test, inspection or independent acceptance against stated criteria",
+      "status": "planned",
+      "issue": 6
+    },
+    {
+      "id": "FND-002",
+      "category": "stakeholder",
+      "description": "Host and guest workflow acceptance",
+      "rationale": "Usable product for staff and guests",
+      "priority": "must",
+      "phase": "P3",
+      "dependencies": [
+        "FUNC-R04",
+        "FUNC-F01"
+      ],
+      "acceptance": "Independent host and guest acceptance of synthetic booking-to-seating workflow",
+      "verification": "Documented test, inspection or independent acceptance against stated criteria",
+      "status": "planned",
+      "issue": 3
+    },
+    {
+      "id": "ARCH-001",
+      "category": "architecture",
+      "description": "Modular boundaries and versioned interfaces",
+      "rationale": "Maintainability and low operating cost",
+      "priority": "must",
+      "phase": "P1",
+      "dependencies": [],
+      "acceptance": "Reviewed ADRs, interface contract and dependency boundary tests",
+      "verification": "Documented test, inspection or independent acceptance against stated criteria",
+      "status": "planned",
+      "issue": 2
+    },
+    {
+      "id": "SEC-001",
+      "category": "security",
+      "description": "Authenticated tenant identity and least privilege",
+      "rationale": "Prevent cross-tenant disclosure and writes",
+      "priority": "must",
+      "phase": "P1",
+      "dependencies": [
+        "ARCH-001"
+      ],
+      "acceptance": "Missing/forged identity denied; every protected operation has positive and negative role tests",
+      "verification": "Documented test, inspection or independent acceptance against stated criteria",
+      "status": "planned",
+      "issue": 2
+    },
+    {
+      "id": "SEC-002",
+      "category": "security",
+      "description": "Supply chain and secret controls",
+      "rationale": "Prevent compromised build and leaked credentials",
+      "priority": "must",
+      "phase": "P5",
+      "dependencies": [],
+      "acceptance": "Pinned reviewed dependencies/actions, SAST/SCA/secret/license scan, SBOM and provenance; no unresolved critical findings",
+      "verification": "Documented test, inspection or independent acceptance against stated criteria",
+      "status": "planned",
+      "issue": 6
+    },
+    {
+      "id": "DATA-001",
+      "category": "data",
+      "description": "Atomic reservation integrity",
+      "rationale": "Avoid double-booking",
+      "priority": "must",
+      "phase": "P1",
+      "dependencies": [
+        "ARCH-001"
+      ],
+      "acceptance": "Real production database concurrency test: exactly one overlapping active booking succeeds; adjacency succeeds",
+      "verification": "Documented test, inspection or independent acceptance against stated criteria",
+      "status": "partial",
+      "issue": 2
+    },
+    {
+      "id": "PRIV-001",
+      "category": "privacy",
+      "description": "Data minimization and subject rights",
+      "rationale": "Protect guest personal data",
+      "priority": "must",
+      "phase": "P5",
+      "dependencies": [
+        "SEC-001"
+      ],
+      "acceptance": "Document lawful basis, retention and jurisdiction; verified export/erasure, redacted logs and consent tests",
+      "verification": "Documented test, inspection or independent acceptance against stated criteria",
+      "status": "planned",
+      "issue": 4
+    },
+    {
+      "id": "PERF-001",
+      "category": "performance",
+      "description": "Provisional latency objective",
+      "rationale": "Usable host interaction",
+      "priority": "should",
+      "phase": "P4",
+      "dependencies": [
+        "FUNC-R02"
+      ],
+      "acceptance": "Proposed target p95 booking API <=500 ms at 20 requests/s under documented synthetic workload; confirm or revise before acceptance",
+      "verification": "Documented test, inspection or independent acceptance against stated criteria",
+      "status": "planned",
+      "issue": 6
+    },
+    {
+      "id": "SCALE-001",
+      "category": "scalability",
+      "description": "Measured resource scaling",
+      "rationale": "Avoid unsupported capacity claims",
+      "priority": "should",
+      "phase": "P4",
+      "dependencies": [
+        "PERF-001"
+      ],
+      "acceptance": "Report throughput, p95/p99, CPU/RAM and DB growth at 1/10/50 concurrent synthetic clients; identify bottleneck",
+      "verification": "Documented test, inspection or independent acceptance against stated criteria",
+      "status": "planned",
+      "issue": 6
+    },
+    {
+      "id": "REL-001",
+      "category": "reliability",
+      "description": "Idempotent recovery and backups",
+      "rationale": "Protect reservation continuity",
+      "priority": "must",
+      "phase": "P5",
+      "dependencies": [
+        "DATA-001"
+      ],
+      "acceptance": "Restore synthetic backup and verify record integrity; proposed RPO 24h/RTO 4h validated or revised by owner",
+      "verification": "Documented test, inspection or independent acceptance against stated criteria",
+      "status": "planned",
+      "issue": 6
+    },
+    {
+      "id": "ACC-001",
+      "category": "accessibility",
+      "description": "Accessible booking and staff interface",
+      "rationale": "Support keyboard and assistive technology",
+      "priority": "must",
+      "phase": "P3",
+      "dependencies": [
+        "FUNC-R04"
+      ],
+      "acceptance": "WCAG 2.2 AA target; automated and manual keyboard/screen-reader checks for critical workflows; exceptions reviewed",
+      "verification": "Documented test, inspection or independent acceptance against stated criteria",
+      "status": "planned",
+      "issue": 3
+    },
+    {
+      "id": "MAINT-001",
+      "category": "maintainability",
+      "description": "Reproducible development and traceability",
+      "rationale": "Enable independent contributors",
+      "priority": "must",
+      "phase": "P0",
+      "dependencies": [],
+      "acceptance": "Registry and RTM validator passes; test evidence and checkpoint documented; independent PR review",
+      "verification": "Documented test, inspection or independent acceptance against stated criteria",
+      "status": "partial",
+      "issue": 7
+    },
+    {
+      "id": "INTEROP-001",
+      "category": "interoperability",
+      "description": "Portable data and adapter contracts",
+      "rationale": "Avoid provider lock-in",
+      "priority": "should",
+      "phase": "P5",
+      "dependencies": [
+        "FUNC-I01"
+      ],
+      "acceptance": "Document export schema; round-trip synthetic export; contract tests for enabled adapters",
+      "verification": "Documented test, inspection or independent acceptance against stated criteria",
+      "status": "planned",
+      "issue": 6
+    },
+    {
+      "id": "OPS-001",
+      "category": "operations",
+      "description": "Operational readiness",
+      "rationale": "Safe maintainable deployment",
+      "priority": "must",
+      "phase": "P5",
+      "dependencies": [
+        "REL-001"
+      ],
+      "acceptance": "Health, redacted logs, metrics, incident runbook, restore drill and rollback tested",
+      "verification": "Documented test, inspection or independent acceptance against stated criteria",
+      "status": "planned",
+      "issue": 6
+    },
+    {
+      "id": "LEGAL-001",
+      "category": "legal",
+      "description": "Independent code and provider/license approval",
+      "rationale": "Avoid unauthorized use or obligations",
+      "priority": "must",
+      "phase": "P5",
+      "dependencies": [],
+      "acceptance": "Owner confirms license; dependency notices and provider terms reviewed; applicable privacy assessment recorded",
+      "verification": "Documented test, inspection or independent acceptance against stated criteria",
+      "status": "planned",
+      "issue": 6
+    },
+    {
+      "id": "EVAL-001",
+      "category": "quality",
+      "description": "Evidence-based acceptance",
+      "rationale": "Prevent unsupported maturity claims",
+      "priority": "must",
+      "phase": "P0",
+      "dependencies": [],
+      "acceptance": "Every requirement has acceptance and verification links; exact-commit CI and independent review recorded",
+      "verification": "Documented test, inspection or independent acceptance against stated criteria",
+      "status": "partial",
+      "issue": 7
+    }
+  ]
+}

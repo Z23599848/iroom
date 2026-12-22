@@ -1,0 +1,482 @@
+{
+  "schema_version": 1,
+  "traceability": [
+    {
+      "requirement": "FUNC-R01",
+      "issue": 3,
+      "design": "docs/parity.md",
+      "implementation": [
+        "iroom/core.py"
+      ],
+      "tests": [
+        "tests/test_core.py::CoreTest.test_overlap_and_adjacent",
+        "tests/test_core.py::CoreTest.test_cancellation_releases_table",
+        "tests/test_core.py::CoreTest.test_capacity_and_invalid_time",
+        "tests/test_core.py::CoreTest.test_timezone_equivalent_overlap",
+        "tests/test_core.py::CoreTest.test_concurrent_writers"
+      ],
+      "evidence": [
+        "docs/evaluation/runs/EV-0001.json"
+      ],
+      "review": "pending",
+      "release": null,
+      "verification_state": "partial-prototype"
+    },
+    {
+      "requirement": "FUNC-R02",
+      "issue": 3,
+      "design": "docs/parity.md",
+      "implementation": [],
+      "tests": [],
+      "evidence": [],
+      "review": "pending",
+      "release": null,
+      "verification_state": "pending"
+    },
+    {
+      "requirement": "FUNC-R03",
+      "issue": 3,
+      "design": "docs/parity.md",
+      "implementation": [],
+      "tests": [],
+      "evidence": [],
+      "review": "pending",
+      "release": null,
+      "verification_state": "pending"
+    },
+    {
+      "requirement": "FUNC-R04",
+      "issue": 3,
+      "design": "docs/parity.md",
+      "implementation": [],
+      "tests": [],
+      "evidence": [],
+      "review": "pending",
+      "release": null,
+      "verification_state": "pending"
+    },
+    {
+      "requirement": "FUNC-R05",
+      "issue": 3,
+      "design": "docs/parity.md",
+      "implementation": [],
+      "tests": [],
+      "evidence": [],
+      "review": "pending",
+      "release": null,
+      "verification_state": "pending"
+    },
+    {
+      "requirement": "FUNC-F01",
+      "issue": 3,
+      "design": "docs/parity.md",
+      "implementation": [],
+      "tests": [],
+      "evidence": [],
+      "review": "pending",
+      "release": null,
+      "verification_state": "pending"
+    },
+    {
+      "requirement": "FUNC-F02",
+      "issue": 3,
+      "design": "docs/parity.md",
+      "implementation": [],
+      "tests": [],
+      "evidence": [],
+      "review": "pending",
+      "release": null,
+      "verification_state": "pending"
+    },
+    {
+      "requirement": "FUNC-F03",
+      "issue": 3,
+      "design": "docs/parity.md",
+      "implementation": [],
+      "tests": [],
+      "evidence": [],
+      "review": "pending",
+      "release": null,
+      "verification_state": "pending"
+    },
+    {
+      "requirement": "FUNC-C01",
+      "issue": 4,
+      "design": "docs/parity.md",
+      "implementation": [
+        "iroom/core.py"
+      ],
+      "tests": [
+        "tests/test_core.py::CoreTest.test_tenant_scope"
+      ],
+      "evidence": [
+        "docs/evaluation/runs/EV-0001.json"
+      ],
+      "review": "pending",
+      "release": null,
+      "verification_state": "partial-prototype"
+    },
+    {
+      "requirement": "FUNC-C02",
+      "issue": 4,
+      "design": "docs/parity.md",
+      "implementation": [],
+      "tests": [],
+      "evidence": [],
+      "review": "pending",
+      "release": null,
+      "verification_state": "pending"
+    },
+    {
+      "requirement": "FUNC-C03",
+      "issue": 4,
+      "design": "docs/parity.md",
+      "implementation": [],
+      "tests": [],
+      "evidence": [],
+      "review": "pending",
+      "release": null,
+      "verification_state": "pending"
+    },
+    {
+      "requirement": "FUNC-M01",
+      "issue": 5,
+      "design": "docs/parity.md",
+      "implementation": [],
+      "tests": [],
+      "evidence": [],
+      "review": "pending",
+      "release": null,
+      "verification_state": "pending"
+    },
+    {
+      "requirement": "FUNC-M02",
+      "issue": 5,
+      "design": "docs/parity.md",
+      "implementation": [],
+      "tests": [],
+      "evidence": [],
+      "review": "pending",
+      "release": null,
+      "verification_state": "pending"
+    },
+    {
+      "requirement": "FUNC-P01",
+      "issue": 5,
+      "design": "docs/parity.md",
+      "implementation": [],
+      "tests": [],
+      "evidence": [],
+      "review": "pending",
+      "release": null,
+      "verification_state": "pending"
+    },
+    {
+      "requirement": "FUNC-E01",
+      "issue": 5,
+      "design": "docs/parity.md",
+      "implementation": [],
+      "tests": [],
+      "evidence": [],
+      "review": "pending",
+      "release": null,
+      "verification_state": "pending"
+    },
+    {
+      "requirement": "FUNC-A01",
+      "issue": 5,
+      "design": "docs/parity.md",
+      "implementation": [],
+      "tests": [],
+      "evidence": [],
+      "review": "pending",
+      "release": null,
+      "verification_state": "pending"
+    },
+    {
+      "requirement": "FUNC-I01",
+      "issue": 2,
+      "design": "docs/parity.md",
+      "implementation": [],
+      "tests": [],
+      "evidence": [],
+      "review": "pending",
+      "release": null,
+      "verification_state": "pending"
+    },
+    {
+      "requirement": "FUNC-I02",
+      "issue": 6,
+      "design": "docs/parity.md",
+      "implementation": [],
+      "tests": [],
+      "evidence": [],
+      "review": "pending",
+      "release": null,
+      "verification_state": "pending"
+    },
+    {
+      "requirement": "FUNC-V01",
+      "issue": 6,
+      "design": "docs/parity.md",
+      "implementation": [],
+      "tests": [],
+      "evidence": [],
+      "review": "pending",
+      "release": null,
+      "verification_state": "pending"
+    },
+    {
+      "requirement": "FUNC-V02",
+      "issue": 6,
+      "design": "docs/parity.md",
+      "implementation": [],
+      "tests": [],
+      "evidence": [],
+      "review": "pending",
+      "release": null,
+      "verification_state": "pending"
+    },
+    {
+      "requirement": "FUNC-G01",
+      "issue": 2,
+      "design": "docs/parity.md",
+      "implementation": [
+        "iroom/core.py"
+      ],
+      "tests": [
+        "tests/test_core.py::CoreTest.test_tenant_scope"
+      ],
+      "evidence": [
+        "docs/evaluation/runs/EV-0001.json"
+      ],
+      "review": "pending",
+      "release": null,
+      "verification_state": "partial-prototype"
+    },
+    {
+      "requirement": "FUNC-G02",
+      "issue": 2,
+      "design": "docs/parity.md",
+      "implementation": [],
+      "tests": [],
+      "evidence": [],
+      "review": "pending",
+      "release": null,
+      "verification_state": "pending"
+    },
+    {
+      "requirement": "FUNC-G03",
+      "issue": 4,
+      "design": "docs/parity.md",
+      "implementation": [],
+      "tests": [],
+      "evidence": [],
+      "review": "pending",
+      "release": null,
+      "verification_state": "pending"
+    },
+    {
+      "requirement": "FUNC-G04",
+      "issue": 3,
+      "design": "docs/parity.md",
+      "implementation": [],
+      "tests": [],
+      "evidence": [],
+      "review": "pending",
+      "release": null,
+      "verification_state": "pending"
+    },
+    {
+      "requirement": "FND-001",
+      "issue": 6,
+      "design": "docs/architecture/context.md",
+      "implementation": [],
+      "tests": [],
+      "evidence": [],
+      "review": "pending",
+      "release": null,
+      "verification_state": "pending"
+    },
+    {
+      "requirement": "FND-002",
+      "issue": 3,
+      "design": "docs/architecture/context.md",
+      "implementation": [],
+      "tests": [],
+      "evidence": [],
+      "review": "pending",
+      "release": null,
+      "verification_state": "pending"
+    },
+    {
+      "requirement": "ARCH-001",
+      "issue": 2,
+      "design": "docs/architecture/context.md",
+      "implementation": [],
+      "tests": [],
+      "evidence": [],
+      "review": "pending",
+      "release": null,
+      "verification_state": "pending"
+    },
+    {
+      "requirement": "SEC-001",
+      "issue": 2,
+      "design": "docs/architecture/context.md",
+      "implementation": [],
+      "tests": [],
+      "evidence": [],
+      "review": "pending",
+      "release": null,
+      "verification_state": "pending"
+    },
+    {
+      "requirement": "SEC-002",
+      "issue": 6,
+      "design": "docs/architecture/context.md",
+      "implementation": [],
+      "tests": [],
+      "evidence": [],
+      "review": "pending",
+      "release": null,
+      "verification_state": "pending"
+    },
+    {
+      "requirement": "DATA-001",
+      "issue": 2,
+      "design": "docs/architecture/context.md",
+      "implementation": [
+        "iroom/core.py"
+      ],
+      "tests": [
+        "tests/test_core.py::CoreTest.test_concurrent_writers",
+        "tests/test_core.py::CoreTest.test_overlap_and_adjacent"
+      ],
+      "evidence": [
+        "docs/evaluation/runs/EV-0001.json"
+      ],
+      "review": "pending",
+      "release": null,
+      "verification_state": "partial-prototype"
+    },
+    {
+      "requirement": "PRIV-001",
+      "issue": 4,
+      "design": "docs/architecture/context.md",
+      "implementation": [],
+      "tests": [],
+      "evidence": [],
+      "review": "pending",
+      "release": null,
+      "verification_state": "pending"
+    },
+    {
+      "requirement": "PERF-001",
+      "issue": 6,
+      "design": "docs/architecture/context.md",
+      "implementation": [],
+      "tests": [],
+      "evidence": [],
+      "review": "pending",
+      "release": null,
+      "verification_state": "pending"
+    },
+    {
+      "requirement": "SCALE-001",
+      "issue": 6,
+      "design": "docs/architecture/context.md",
+      "implementation": [],
+      "tests": [],
+      "evidence": [],
+      "review": "pending",
+      "release": null,
+      "verification_state": "pending"
+    },
+    {
+      "requirement": "REL-001",
+      "issue": 6,
+      "design": "docs/architecture/context.md",
+      "implementation": [],
+      "tests": [],
+      "evidence": [],
+      "review": "pending",
+      "release": null,
+      "verification_state": "pending"
+    },
+    {
+      "requirement": "ACC-001",
+      "issue": 3,
+      "design": "docs/architecture/context.md",
+      "implementation": [],
+      "tests": [],
+      "evidence": [],
+      "review": "pending",
+      "release": null,
+      "verification_state": "pending"
+    },
+    {
+      "requirement": "MAINT-001",
+      "issue": 7,
+      "design": "docs/planning/SEMP.md",
+      "implementation": [
+        "tools/validate_governance.py"
+      ],
+      "tests": [
+        "tests/test_governance.py::GovernanceTest.test_repository"
+      ],
+      "evidence": [],
+      "review": "pending",
+      "release": null,
+      "verification_state": "pending"
+    },
+    {
+      "requirement": "INTEROP-001",
+      "issue": 6,
+      "design": "docs/architecture/context.md",
+      "implementation": [],
+      "tests": [],
+      "evidence": [],
+      "review": "pending",
+      "release": null,
+      "verification_state": "pending"
+    },
+    {
+      "requirement": "OPS-001",
+      "issue": 6,
+      "design": "docs/architecture/context.md",
+      "implementation": [],
+      "tests": [],
+      "evidence": [],
+      "review": "pending",
+      "release": null,
+      "verification_state": "pending"
+    },
+    {
+      "requirement": "LEGAL-001",
+      "issue": 6,
+      "design": "docs/architecture/context.md",
+      "implementation": [],
+      "tests": [],
+      "evidence": [],
+      "review": "pending",
+      "release": null,
+      "verification_state": "pending"
+    },
+    {
+      "requirement": "EVAL-001",
+      "issue": 7,
+      "design": "docs/planning/SEMP.md",
+      "implementation": [
+        "tools/validate_governance.py"
+      ],
+      "tests": [
+        "tests/test_governance.py::GovernanceTest.test_repository"
+      ],
+      "evidence": [],
+      "review": "pending",
+      "release": null,
+      "verification_state": "pending"
+    }
+  ]
+}
