@@ -269,6 +269,13 @@
           "implementation": "experiments/postgres/schema.sql",
           "test_suite": "tests/postgres_lab/test_isolation.py",
           "verification": "candidate experiment; see PR and exact CI; not acceptance"
+        },
+        {
+          "issue": 11,
+          "design": "docs/experiments/staff-authorization.md",
+          "implementation": "experiments/staff_auth.py",
+          "test_suite": "tests/test_staff_auth.py",
+          "verification": "candidate P0 experiment; exact CI in PR; not acceptance"
         }
       ]
     },
@@ -281,7 +288,16 @@
       "evidence": [],
       "review": "pending",
       "release": null,
-      "verification_state": "pending"
+      "verification_state": "pending",
+      "experiments": [
+        {
+          "issue": 11,
+          "design": "docs/experiments/staff-authorization.md",
+          "implementation": "experiments/staff_auth.py",
+          "test_suite": "tests/test_staff_auth.py",
+          "verification": "candidate P0 experiment; exact CI in PR; not acceptance"
+        }
+      ]
     },
     {
       "requirement": "FUNC-G03",
@@ -336,7 +352,16 @@
       "evidence": [],
       "review": "pending",
       "release": null,
-      "verification_state": "pending"
+      "verification_state": "pending",
+      "experiments": [
+        {
+          "issue": 11,
+          "design": "docs/experiments/staff-authorization.md",
+          "implementation": "experiments/staff_auth.py",
+          "test_suite": "tests/test_staff_auth.py",
+          "verification": "candidate P0 experiment; exact CI in PR; not acceptance"
+        }
+      ]
     },
     {
       "requirement": "SEC-001",
@@ -355,6 +380,13 @@
           "implementation": "experiments/postgres/schema.sql",
           "test_suite": "tests/postgres_lab/test_isolation.py",
           "verification": "candidate experiment; see PR and exact CI; not acceptance"
+        },
+        {
+          "issue": 11,
+          "design": "docs/experiments/staff-authorization.md",
+          "implementation": "experiments/staff_auth.py",
+          "test_suite": "tests/test_staff_auth.py",
+          "verification": "candidate P0 experiment; exact CI in PR; not acceptance"
         }
       ]
     },

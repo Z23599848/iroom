@@ -13,3 +13,5 @@ flowchart TD
 ```
 Failure modes: DB unavailable -> fail closed and return bounded error; retries -> idempotency; provider outage -> outbox backoff and manual handoff; stale tablet -> reconcile with server; exhausted capacity -> conflict not overbook; failed migration -> stop and restore verified backup. These are proposed controls, not implemented.
 See docs/architecture.md for baseline, decisions/ADR-001.md and ADR-002.md for rationale, specifications/interfaces/domain.md for prototype contract. Deployment, interfaces and data flows will be elaborated before P1 exit.
+## Staff authorization feasibility
+ADR-003 / EXP-0002 proposes a server-side policy with authoritative tenant membership and assigned venues; local reservation facade illustrates read/create/cancel checks. It is not a production adapter, session system or network interface.
