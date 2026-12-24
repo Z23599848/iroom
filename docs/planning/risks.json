@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "risks": [
+    {
+      "id": "RISK-001",
+      "description": "Unauthenticated tenant scope",
+      "cause": "Caller-controlled tenant IDs",
+      "likelihood": "high",
+      "impact": "critical",
+      "severity": "critical",
+      "requirements": [
+        "SEC-001",
+        "FUNC-G01"
+      ],
+      "mitigation": "Do not expose prototype; server-derived identity, RLS and negative tests",
+      "residual": "critical until P1",
+      "owner": "security maintainer",
+      "verification": "Real DB authorization tests",
+      "status": "open"
+    },
+    {
+      "id": "RISK-002",
+      "description": "Booking integrity under production contention",
+      "cause": "SQLite prototype differs from target DB",
+      "likelihood": "medium",
+      "impact": "high",
+      "severity": "high",
+      "requirements": [
+        "DATA-001",
+        "FUNC-R01"
+      ],
+      "mitigation": "Real PostgreSQL constraints/concurrency tests",
+      "residual": "high until P1",
+      "owner": "backend maintainer",
+      "verification": "Parallel transaction tests",
+      "status": "open"
+    },
+    {
+      "id": "RISK-003",
+      "description": "Guest privacy breach",
+      "cause": "No retention, consent, authorization or redaction",
+      "likelihood": "high",
+      "impact": "critical",
+      "severity": "critical",
+      "requirements": [
+        "PRIV-001",
+        "FUNC-G02"
+      ],
+      "mitigation": "Synthetic only; privacy review and controls",
+      "residual": "critical until P5",
+      "owner": "privacy maintainer",
+      "verification": "Data rights and leak tests",
+      "status": "open"
+    },
+    {
+      "id": "RISK-004",
+      "description": "Unreviewed changes or compromised build",
+      "cause": "Unprotected branches; mutable action tags",
+      "likelihood": "medium",
+      "impact": "high",
+      "severity": "high",
+      "requirements": [
+        "SEC-002",
+        "EVAL-001"
+      ],
+      "mitigation": "Manual gate, owner protection, pinned actions and scans",
+      "residual": "high",
+      "owner": "owner/DevSecOps",
+      "verification": "Verify branch rules and exact CI",
+      "status": "open"
+    },
+    {
+      "id": "RISK-005",
+      "description": "Integration costs or unavailable provider",
+      "cause": "Third-party APIs require approval and fees",
+      "likelihood": "medium",
+      "impact": "high",
+      "severity": "high",
+      "requirements": [
+        "FUNC-I02",
+        "FND-001",
+        "LEGAL-001"
+      ],
+      "mitigation": "Optional adapters, provider terms and owner approval",
+      "residual": "medium",
+      "owner": "owner",
+      "verification": "Sandbox and cost/terms review",
+      "status": "open"
+    },
+    {
+      "id": "RISK-006",
+      "description": "Service disruption or data loss",
+      "cause": "No recovery or deployment architecture tested",
+      "likelihood": "medium",
+      "impact": "high",
+      "severity": "high",
+      "requirements": [
+        "REL-001",
+        "OPS-001"
+      ],
+      "mitigation": "Restore drill, monitoring, rollback, resource limits",
+      "residual": "high",
+      "owner": "operations maintainer",
+      "verification": "Recovery and fault tests",
+      "status": "open"
+    },
+    {
+      "id": "RISK-007",
+      "description": "Unsupported parity or licensing assertion",
+      "cause": "Public behavior incomplete; license selection pending approval",
+      "likelihood": "medium",
+      "impact": "high",
+      "severity": "high",
+      "requirements": [
+        "LEGAL-001",
+        "FND-001"
+      ],
+      "mitigation": "Clean-room work, verify each acceptance, confirm license",
+      "residual": "medium",
+      "owner": "owner",
+      "verification": "Independent review and documented authorization",
+      "status": "open"
+    }
+  ]
+}

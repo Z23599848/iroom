@@ -1,0 +1,28 @@
+{
+  "id": "EV-0001",
+  "date": "2026-12-22",
+  "environment": "GitHub Actions ubuntu-latest; Python 3.11, 3.12, 3.13 matrix",
+  "commit": "216c734d27c44d97aa8a2d761f357960452fd950",
+  "requirements": [
+    "FUNC-R01",
+    "FUNC-C01",
+    "FUNC-G01",
+    "DATA-001"
+  ],
+  "work": [
+    "PR #1"
+  ],
+  "commands": [
+    "python -m unittest discover -s tests -v",
+    "python -m iroom.demo"
+  ],
+  "configuration": "Standard library; .github/workflows/ci.yml at tested commit",
+  "expected": "All tests and synthetic demo succeed on each matrix job",
+  "actual": "GitHub job API reports success for test and demo steps on all three matrix jobs",
+  "verdict": "pass",
+  "artifacts": [
+    "https://github.com/Z23599848/iroom/actions/runs/51141235592"
+  ],
+  "limitations": "Exact patch versions and raw stdout not retrieved; no coverage, production API, PostgreSQL, independent acceptance or performance evidence",
+  "reviewer": "not independently reviewed"
+}
