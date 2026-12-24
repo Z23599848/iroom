@@ -8,3 +8,6 @@ Unreleased; no version or production release published.
 
 ## Proposed P0 PostgreSQL experiment (#9)
 - Separate synthetic PostgreSQL feasibility schema and seven opt-in real database tests, CI service workflow, traceability and explicit mutable-context trust limitation. No application or license changes.
+
+## Proposed P0 staff authorization experiment (#11)
+- Default-deny staff role and venue policy, guarded local reservation operations, 12 new test methods and ADR-003. No production identity, public API or licence change.

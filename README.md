@@ -20,3 +20,6 @@ The candidate contains an MIT license; owner confirmation is required before mer
 
 ## Engineering governance
 Start with [AGENTS.md](AGENTS.md), [current checkpoint](CHECKPOINT.md), [SEMP](docs/planning/SEMP.md), [governance](GOVERNANCE.md), [stage roadmap](ROADMAP.md), [requirements](specifications/requirements.json), [RTM](specifications/traceability/rtm.json), [risk register](docs/planning/risks.json) and [standards alignment](docs/compliance/alignment.md). P0 candidate only; no independent acceptance or release. See CONTRIBUTING.md for workflow.
+
+## P0 feasibility experiments
+See docs/experiments/postgres-isolation.md and docs/experiments/staff-authorization.md for isolated database and staff authorization experiments. Not production integrations. Standard unit suite includes the local authorization experiment; PostgreSQL is opt-in in its own CI workflow.

@@ -2,7 +2,7 @@
 Current P0 candidate, pre-alpha. No phase accepted. See docs/planning/SEMP.md for entry/exit requirements and docs/roadmap.md for product milestones.
 | Phase | Product milestone | Work | State |
 |---|---|---|---|
-| P0 | M0 | #1 foundation, #7 governance | Review pending |
+| P0 | M0 | #1 foundation, #7 governance, #9/#11 risk-reduction experiments | Review pending |
 | P1 | M1 foundations | #2 identity, DB, API | Blocked on P0 |
 | P2 | M1–M3 | #3/#4/#5 core function | Backlog |
 | P3 | MVP | #3/#4/#5 integrated workflows | Backlog |
