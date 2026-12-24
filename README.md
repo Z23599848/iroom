@@ -23,3 +23,5 @@ Start with [AGENTS.md](AGENTS.md), [current checkpoint](CHECKPOINT.md), [SEMP](d
 
 ## P0 feasibility experiments
 See docs/experiments/postgres-isolation.md and docs/experiments/staff-authorization.md for isolated database and staff authorization experiments. Not production integrations. Standard unit suite includes the local authorization experiment; PostgreSQL is opt-in in its own CI workflow.
+
+See docs/experiments/persistent-membership.md for the real PostgreSQL membership/atomic cancellation experiment. It runs in the existing opt-in PostgreSQL lab, not the default local demo.

@@ -276,6 +276,13 @@
           "implementation": "experiments/staff_auth.py",
           "test_suite": "tests/test_staff_auth.py",
           "verification": "candidate P0 experiment; exact CI in PR; not acceptance"
+        },
+        {
+          "issue": 13,
+          "design": "docs/experiments/persistent-membership.md",
+          "implementation": "experiments/postgres/membership.sql",
+          "test_suite": "tests/postgres_lab/test_membership.py",
+          "verification": "candidate P0 experiment; exact CI in PR; not acceptance"
         }
       ]
     },
@@ -295,6 +302,13 @@
           "design": "docs/experiments/staff-authorization.md",
           "implementation": "experiments/staff_auth.py",
           "test_suite": "tests/test_staff_auth.py",
+          "verification": "candidate P0 experiment; exact CI in PR; not acceptance"
+        },
+        {
+          "issue": 13,
+          "design": "docs/experiments/persistent-membership.md",
+          "implementation": "experiments/postgres/membership.sql",
+          "test_suite": "tests/postgres_lab/test_membership.py",
           "verification": "candidate P0 experiment; exact CI in PR; not acceptance"
         }
       ]
@@ -360,6 +374,13 @@
           "implementation": "experiments/staff_auth.py",
           "test_suite": "tests/test_staff_auth.py",
           "verification": "candidate P0 experiment; exact CI in PR; not acceptance"
+        },
+        {
+          "issue": 13,
+          "design": "docs/experiments/persistent-membership.md",
+          "implementation": "experiments/postgres/membership.sql",
+          "test_suite": "tests/postgres_lab/test_membership.py",
+          "verification": "candidate P0 experiment; exact CI in PR; not acceptance"
         }
       ]
     },
@@ -386,6 +407,13 @@
           "design": "docs/experiments/staff-authorization.md",
           "implementation": "experiments/staff_auth.py",
           "test_suite": "tests/test_staff_auth.py",
+          "verification": "candidate P0 experiment; exact CI in PR; not acceptance"
+        },
+        {
+          "issue": 13,
+          "design": "docs/experiments/persistent-membership.md",
+          "implementation": "experiments/postgres/membership.sql",
+          "test_suite": "tests/postgres_lab/test_membership.py",
           "verification": "candidate P0 experiment; exact CI in PR; not acceptance"
         }
       ]
@@ -425,6 +453,13 @@
           "implementation": "experiments/postgres/schema.sql",
           "test_suite": "tests/postgres_lab/test_isolation.py",
           "verification": "candidate experiment; see PR and exact CI; not acceptance"
+        },
+        {
+          "issue": 13,
+          "design": "docs/experiments/persistent-membership.md",
+          "implementation": "experiments/postgres/membership.sql",
+          "test_suite": "tests/postgres_lab/test_membership.py",
+          "verification": "candidate P0 experiment; exact CI in PR; not acceptance"
         }
       ]
     },
