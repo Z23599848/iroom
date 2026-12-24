@@ -1,0 +1,13 @@
+# EXP-0001 — PostgreSQL isolation and concurrency
+Status: candidate experiment, issue #9; P0 risk-reduction, not P1 implementation/acceptance. Depends on governance PR #8 and foundation PR #1. Requirements SEC-001, DATA-001, FUNC-G01, FUNC-R01. No production data, migration or HTTP interface.
+## Hypothesis and procedure
+PostgreSQL 17 GiST exclusion constraints with btree_gist prevent overlapping confirmed half-open time ranges for the same tenant/venue/table. Composite foreign keys scope inventory. FORCE RLS with a non-owner NOBYPASSRLS login and transaction-local tenant context restricts ordinary queries. Use a fresh local ephemeral database named iroom_lab and opt-in, CI supplies a throwaway admin password; app credential randomly generated at setup. No new Python dependencies. Run `python -m unittest discover -s tests/postgres_lab -v` with lab PG environment configured as in workflow. Do not run on existing or production database. Tests are intentionally separate from standard-library suite.
+## Acceptance
+Actual server 17.x reported; seven test methods exercise role privileges, no context/reset, cross-tenant reads/writes, FK scope and malformed interval, overlap/adjacency/cancellation, two independent connections with first observed inside an open transaction, and known mutable-context limitation. Conflict must be SQLSTATE 23P01 and exactly one row persisted. All expected error codes must match. Record exact candidate CI, server/client versions if available, and any failures. Never infer authentication from this experiment.
+## Trust boundaries and residual risk
+A login with arbitrary SQL can change the custom tenant GUC; this is explicitly demonstrated, not a security success against a compromised app. Trusted backend must derive tenant from authenticated membership and use parameterized queries within one transaction; raw SQL cannot be exposed to users. A compromised app role, direct DB access, connection pooling, error-based FK side channels, role escalation, real auth, venue RBAC, migrations/rollback and recovery remain unresolved. RLS is defense-in-depth, not authentication. Lab scope has only inventory/reservations, no guest or production schema. PostgreSQL major image tag and action major tags are mutable; pin digest/SHAs and review supply chain before production. CI credentials are disposable fixture strings; no real secrets or paid services.
+## Sources
+- https://www.postgresql.org/docs/17/ddl-rowsecurity.html
+- https://www.postgresql.org/docs/17/rangetypes.html
+- https://www.postgresql.org/docs/17/btree-gist.html
+- https://www.postgresql.org/docs/17/functions-admin.html

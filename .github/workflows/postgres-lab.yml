@@ -1,0 +1,40 @@
+name: PostgreSQL isolation lab
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  postgres-lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: iroom_lab
+          POSTGRES_PASSWORD: ephemeral-ci-lab-only
+        ports:
+          - 5432/tcp
+        options: >-
+          --health-cmd "pg_isready -U postgres -d iroom_lab"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    env:
+      IROOM_POSTGRES_LAB: '1'
+      PGHOST: 127.0.0.1
+      PGDATABASE: iroom_lab
+      PGUSER: postgres
+      PGPASSWORD: ephemeral-ci-lab-only
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: psql --version
+      - run: python -m unittest discover -s tests/postgres_lab -v
+        env:
+          PGPORT: ${{ job.services.postgres.ports[5432] }}
